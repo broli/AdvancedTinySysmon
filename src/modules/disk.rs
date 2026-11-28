@@ -18,7 +18,11 @@ pub struct DiskPoller {
 
 impl DiskPoller {
     pub fn init(spec: &str, usage: bool, fill: bool, temp: bool) -> Result<Self, String> {
-        if spec.starts_with('/') && !spec.starts_with("/dev/") {
+        let name = spec.strip_prefix("/dev/").unwrap_or(spec);
+        let block_dir = PathBuf::from("/sys/block").join(name);
+        if spec.starts_with('/')
+            && (!spec.starts_with("/dev/") || (!block_dir.exists() && Path::new(spec).is_dir()))
+        {
             let mount = PathBuf::from(spec);
             if !mount.exists() {
                 return Err(format!("mount path '{spec}' not found"));
@@ -34,8 +38,6 @@ impl DiskPoller {
             });
         }
 
-        let name = spec.strip_prefix("/dev/").unwrap_or(spec);
-        let block_dir = PathBuf::from("/sys/block").join(name);
         if !block_dir.exists() {
             return Err(format!(
                 "disk '{spec}' not found (run `adsymon list disk` to see available disks)"

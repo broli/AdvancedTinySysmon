@@ -3,7 +3,7 @@ local function resolveStatusPath()
 	if cfg and cfg ~= "" then
 		return cfg
 	end
-	local xdg = type(os) == "table" and type(os.getenv) == "function" and os.getenv("XDG_RUNTIME_DIR")
+	local xdg = noctalia.getenv and noctalia.getenv("XDG_RUNTIME_DIR")
 	if xdg and xdg ~= "" then
 		return xdg .. "/adsymon/status.json"
 	end
