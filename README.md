@@ -63,6 +63,6 @@ Example `status.json`:
 
 ## Frontends & Development
 
-- Noctalia plugin: [frontends/noctalia/README.md](frontends/noctalia/README.md)
+- Frontend examples (`noctalia`, `dms`, `quickshell`, `waybar`, `gaybar`, `swaybar`, `ironbar`, `yambar`, `ashell`, `ags`, `eww`, `tmux`, `popup`): [frontends/README.md](frontends/README.md)
 - `justfile` tasks: `just check`, `just test`, `just build`, `just install`, `just watch`
 - Design notes: [docs/diary/001-initial-concept.md](docs/diary/001-initial-concept.md), [docs/architecture/01-cli-and-targets.md](docs/architecture/01-cli-and-targets.md)

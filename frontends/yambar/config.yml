@@ -1,0 +1,30 @@
+# Run from the repository root:
+#   yambar -c frontends/yambar/config.yml
+# Note: Yambar requires `path` to be absolute or `~`-prefixed, so `/bin/sh` is used here
+# to invoke the repo-relative script without editing paths in a VM.
+
+bar:
+  height: 28
+  location: top
+  background: 141418e6
+  foreground: e6e6ebff
+  font: monospace:pixelsize=12
+  margin: 8
+
+  right:
+    - script:
+        path: /bin/sh
+        args:
+          - -c
+          - exec ./frontends/yambar/adsymon-yambar.sh
+        content:
+          map:
+            conditions:
+              state == offline:
+                string: { text: "{summary}", foreground: 71717aff }
+              state == warning:
+                string: { text: "{summary}", foreground: facc15ff }
+              state == critical:
+                string: { text: "{summary}", foreground: f87171ff }
+            default:
+              string: { text: "{summary}", foreground: e6e6ebff }

@@ -1,0 +1,9 @@
+{
+  "id": "adsymon",
+  "name": "Adsymon",
+  "description": "Display adsymon system metrics from tmpfs status.json",
+  "version": "0.1.0",
+  "author": "carlos",
+  "type": "widget",
+  "component": "./AdsymonWidget.qml"
+}

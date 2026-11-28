@@ -1,0 +1,28 @@
+using Gtk 4.0;
+
+// Merge into the end Box of ~/.config/gaypanel/panel.blp (codeberg.org/pastthepixels/gaypanel).
+// Inner single quotes in action-target are required GVariant string literal syntax.
+Button adsymon_button {
+  styles [
+    "widget",
+    "pill",
+    "flat",
+    "adsymon-pill",
+  ]
+
+  tooltip-text: "Show adsymon metrics";
+  action-name: "app.command.run";
+  action-target: "'adsymon-gaybar.sh --notify'";
+
+  Box {
+    spacing: 6;
+
+    Image {
+      icon-name: "utilities-system-monitor-symbolic";
+    }
+
+    Label {
+      label: "Sysmon";
+    }
+  }
+}

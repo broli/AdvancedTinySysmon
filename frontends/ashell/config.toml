@@ -1,0 +1,13 @@
+position = "Top"
+
+[modules]
+left = ["Workspaces"]
+center = ["WindowTitle"]
+right = [["Adsymon", "Clock", "Settings"]]
+
+[[CustomModule]]
+name = "Adsymon"
+icon = "󰍛"
+listen_cmd = "./frontends/ashell/adsymon-ashell.sh"
+command = "./frontends/popup/adsymon-popup.sh notify"
+alert = "critical"
