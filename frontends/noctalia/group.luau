@@ -1,5 +1,17 @@
+local function resolveStatusPath()
+	local cfg = noctalia.getConfig("status_file")
+	if cfg and cfg ~= "" then
+		return cfg
+	end
+	local xdg = type(os) == "table" and type(os.getenv) == "function" and os.getenv("XDG_RUNTIME_DIR")
+	if xdg and xdg ~= "" then
+		return xdg .. "/adsymon/status.json"
+	end
+	return "/dev/shm/adsymon/status.json"
+end
+
 local function readStatus()
-	local path = noctalia.getConfig("status_file") or "/run/user/1000/adsymon/status.json"
+	local path = resolveStatusPath()
 	local raw = noctalia.readFile(path)
 	if not raw then
 		return nil
@@ -19,7 +31,10 @@ local function resolvePath(node, path)
 	for key, val in pairs(node) do
 		local prefix = key .. "."
 		if string.sub(path, 1, #prefix) == prefix then
-			return resolvePath(val, string.sub(path, #prefix + 1))
+			local found = resolvePath(val, string.sub(path, #prefix + 1))
+			if found ~= nil then
+				return found
+			end
 		end
 	end
 	return nil

@@ -33,7 +33,7 @@ adsymon \
   --fans hwmon4/fan2 --rpm
 ```
 
-If no targets are specified, `adsymon` defaults to `--cpu --usage --memory --usage`.
+If no targets are specified alongside global flags (for example `adsymon -i 1000` or `adsymon --once`), `adsymon` defaults to `--cpu --usage --memory --usage`. Running bare `adsymon` with no arguments prints help and exits without writing `status.json`.
 
 ### Global Options
 
@@ -48,7 +48,7 @@ If no targets are specified, `adsymon` defaults to `--cpu --usage --memory --usa
 - `--cpu [--usage] [--temp]`: `usage_pct`, `temp_c`
 - `--memory [--usage]`: `total_kb`, `available_kb`, `used_kb`, `usage_pct`, `swap_total_kb`, `swap_used_kb`
 - `--gpu <DEVICE> [--usage] [--mem] [--temp]`: `usage_pct` (or `freq_mhz`, `max_freq_mhz`, `freq_pct`), `vram_used_mb`, `vram_total_mb`, `vram_used_pct`, `temp_c`
-- `--disk <DEVICE> [--usage] [--fill] [--temp]`: `usage_pct`, `read_kb`, `write_kb`, `io_ticks_ms`, `fill_pct`, `used_kb`, `avail_kb`, `total_kb`, `temp_c` (`<DEVICE>` can be a block name like `nvme0n1`, `/dev/nvme0n1`, or a mount path like `/`)
+- `--disk <DEVICE> [--usage] [--fill] [--temp]`: `usage_pct`, `read_kb`, `write_kb`, `io_ticks_ms`, `fill_pct`, `used_kb`, `avail_kb`, `total_kb`, `temp_c` (`<DEVICE>` can be a block name like `nvme0n1` or `/dev/nvme0n1`, or a mount path like `/` which reports filesystem fill metrics via `--fill` or `--usage` without block I/O or temperature, e.g. `--disk / --fill`)
 - `--fans <DEVICE> [--rpm]`: `rpm` (e.g. `hwmon4/fan1`)
 
 ## Output & Smoothing

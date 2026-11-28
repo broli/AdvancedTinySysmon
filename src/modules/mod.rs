@@ -176,6 +176,16 @@ impl Poller {
         (self.category(), self.device_id())
     }
 
+    pub fn merge(&mut self, other: Self) {
+        match (self, other) {
+            (Self::Cpu(a), Self::Cpu(b)) => a.merge(b),
+            (Self::Gpu(a), Self::Gpu(b)) => a.merge(b),
+            (Self::Disk(a), Self::Disk(b)) => a.merge(b),
+            (Self::Memory, Self::Memory) | (Self::Fans(_), Self::Fans(_)) => {}
+            _ => {}
+        }
+    }
+
     pub fn poll(&mut self, fields: &mut Vec<(&'static str, MetricValue)>) -> Result<(), String> {
         fields.clear();
         match self {

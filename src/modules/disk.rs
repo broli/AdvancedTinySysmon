@@ -70,6 +70,18 @@ impl DiskPoller {
         })
     }
 
+    pub fn merge(&mut self, other: Self) {
+        self.usage |= other.usage;
+        self.fill |= other.fill;
+        self.temp |= other.temp;
+        if self.prev.is_none() {
+            self.prev = other.prev;
+        }
+        if self.mount_path.is_none() {
+            self.mount_path = other.mount_path;
+        }
+    }
+
     pub fn poll(&mut self, fields: &mut Vec<(&'static str, MetricValue)>) -> Result<(), String> {
         if self.usage
             && let Some(block_dir) = &self.block_dir
@@ -96,14 +108,20 @@ impl DiskPoller {
             fields.push(("io_ticks_ms", MetricValue::U64(io_ticks_ms)));
         }
 
-        if self.fill
-            && let Some(mount) = &self.mount_path
-            && let Ok(fs_stats) = read_fs_space(mount)
-        {
-            fields.push(("fill_pct", MetricValue::F64(fs_stats.fill_pct)));
-            fields.push(("used_kb", MetricValue::U64(fs_stats.used_kb)));
-            fields.push(("avail_kb", MetricValue::U64(fs_stats.avail_kb)));
-            fields.push(("total_kb", MetricValue::U64(fs_stats.total_kb)));
+        if self.fill {
+            if self.block_dir.is_some() {
+                self.mount_path = fs::read_to_string("/proc/mounts")
+                    .ok()
+                    .and_then(|mounts| find_mount_for_device(&mounts, &self.id));
+            }
+            if let Some(mount) = &self.mount_path
+                && let Ok(fs_stats) = read_fs_space(mount)
+            {
+                fields.push(("fill_pct", MetricValue::F64(fs_stats.fill_pct)));
+                fields.push(("used_kb", MetricValue::U64(fs_stats.used_kb)));
+                fields.push(("avail_kb", MetricValue::U64(fs_stats.avail_kb)));
+                fields.push(("total_kb", MetricValue::U64(fs_stats.total_kb)));
+            }
         }
 
         if self.temp
@@ -183,6 +201,7 @@ struct FsSpace {
 
 fn find_mount_for_device(mounts: &str, dev_name: &str) -> Option<PathBuf> {
     let prefix = format!("/dev/{dev_name}");
+    let needs_p = dev_name.bytes().last().is_some_and(|b| b.is_ascii_digit());
     let mut first_match: Option<PathBuf> = None;
 
     for line in mounts.lines() {
@@ -193,11 +212,15 @@ fn find_mount_for_device(mounts: &str, dev_name: &str) -> Option<PathBuf> {
         let Some(target) = parts.next() else {
             continue;
         };
-        if source == prefix
-            || source.strip_prefix(&prefix).is_some_and(|rest| {
-                rest.starts_with('p') || rest.chars().next().is_some_and(|c| c.is_ascii_digit())
-            })
-        {
+        let is_partition = source.strip_prefix(&prefix).is_some_and(|rest| {
+            let digits = if needs_p {
+                rest.strip_prefix('p')
+            } else {
+                Some(rest)
+            };
+            digits.is_some_and(|d| !d.is_empty() && d.bytes().all(|b| b.is_ascii_digit()))
+        });
+        if source == prefix || is_partition {
             let target_decoded = target.replace("\\040", " ");
             if target_decoded == "/" {
                 return Some(PathBuf::from("/"));
@@ -294,6 +317,12 @@ mod tests {
             find_mount_for_device(mounts, "nvme0n1"),
             Some(PathBuf::from("/"))
         );
+    }
+
+    #[test]
+    fn does_not_confuse_nvme0n10_with_nvme0n1() {
+        let mounts = "/dev/nvme0n10p1 / btrfs rw 0 0\n/dev/nvme0n10 /mnt/other ext4 rw 0 0\n";
+        assert_eq!(find_mount_for_device(mounts, "nvme0n1"), None);
     }
 
     #[test]

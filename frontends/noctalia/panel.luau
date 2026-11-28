@@ -1,5 +1,17 @@
+local function resolveStatusPath()
+	local cfg = noctalia.getConfig("status_file")
+	if cfg and cfg ~= "" then
+		return cfg
+	end
+	local xdg = type(os) == "table" and type(os.getenv) == "function" and os.getenv("XDG_RUNTIME_DIR")
+	if xdg and xdg ~= "" then
+		return xdg .. "/adsymon/status.json"
+	end
+	return "/dev/shm/adsymon/status.json"
+end
+
 local function readStatus()
-	local path = noctalia.getConfig("status_file") or "/run/user/1000/adsymon/status.json"
+	local path = resolveStatusPath()
 	local raw = noctalia.readFile(path)
 	if not raw then
 		return nil, path
@@ -252,7 +264,7 @@ local function render()
 			}),
 			ui.row({ gap = 8, align = "center" }, {
 				ui.input({
-					key = "format",
+					key = "format:" .. (currentMetric and currentMetric.path or ""),
 					value = formatText,
 					placeholder = "Format (e.g. {}%)",
 					flexGrow = 1,

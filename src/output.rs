@@ -34,7 +34,8 @@ fn try_write_json(out: &mut String, timestamp_ms: u128, readings: &[Reading]) ->
                 out.push(',');
             }
             first_dev = false;
-            write!(out, "\"{dev_id}\":{{")?;
+            write_json_str(out, dev_id)?;
+            out.push_str(":{");
             write_fields(out, &reading.fields)?;
             out.push('}');
         } else {
@@ -46,6 +47,23 @@ fn try_write_json(out: &mut String, timestamp_ms: u128, readings: &[Reading]) ->
         out.push('}');
     }
     out.push_str("}\n");
+    Ok(())
+}
+
+fn write_json_str(out: &mut String, s: &str) -> fmt::Result {
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => write!(out, "\\u{:04x}", c as u32)?,
+            c => out.push(c),
+        }
+    }
+    out.push('"');
     Ok(())
 }
 
@@ -98,6 +116,21 @@ mod tests {
         assert_eq!(
             buf,
             "{\"timestamp_ms\":1234,\"cpu\":{\"usage_pct\":12.35},\"gpu\":{\"pci-0000:01:00.0\":{\"vram_used_mb\":4096},\"pci-0000:00:02.0\":{\"vram_used_mb\":512}}}\n"
+        );
+    }
+
+    #[test]
+    fn escapes_device_id_json_keys() {
+        let readings = vec![Reading {
+            category: "disk",
+            device_id: Some("/mnt/a\"b\\c\n".into()),
+            fields: vec![("fill_pct", MetricValue::F64(50.0))],
+        }];
+        let mut buf = String::new();
+        write_json(&mut buf, 1, &readings);
+        assert_eq!(
+            buf,
+            "{\"timestamp_ms\":1,\"disk\":{\"/mnt/a\\\"b\\\\c\\n\":{\"fill_pct\":50.00}}}\n"
         );
     }
 

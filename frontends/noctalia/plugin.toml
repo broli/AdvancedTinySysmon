@@ -15,7 +15,7 @@ key = "status_file"
 type = "file"
 label_key = "settings.status_file.label"
 description_key = "settings.status_file.desc"
-default = "/run/user/1000/adsymon/status.json"
+default = ""
 
 [[setting]]
 key = "poll_interval_ms"

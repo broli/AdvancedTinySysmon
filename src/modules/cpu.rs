@@ -40,6 +40,17 @@ impl CpuPoller {
         })
     }
 
+    pub fn merge(&mut self, other: Self) {
+        self.usage |= other.usage;
+        self.temp |= other.temp;
+        if self.prev.is_none() {
+            self.prev = other.prev;
+        }
+        if self.temp_path.is_none() {
+            self.temp_path = other.temp_path;
+        }
+    }
+
     pub fn poll(&mut self, fields: &mut Vec<(&'static str, MetricValue)>) -> Result<(), String> {
         if self.usage {
             let content = fs::read_to_string("/proc/stat")

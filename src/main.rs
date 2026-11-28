@@ -49,7 +49,9 @@ fn main() {
     for target in &cfg.targets {
         match Poller::from_target(target) {
             Ok(poller) => {
-                if !pollers.iter().any(|p| p.key() == poller.key()) {
+                if let Some(existing) = pollers.iter_mut().find(|p| p.key() == poller.key()) {
+                    existing.merge(poller);
+                } else {
                     // Group by category at startup so output serialization is a single pass.
                     let insert_at = pollers
                         .iter()
