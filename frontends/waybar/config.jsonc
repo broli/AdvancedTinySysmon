@@ -1,0 +1,40 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "modules-left": [],
+  "modules-center": [],
+  "modules-right": [
+    "custom/adsymon-cpu",
+    "custom/adsymon-memory",
+    "custom/adsymon-disk",
+    "custom/adsymon-igpu",
+    "custom/adsymon-dgpu"
+  ],
+
+  "custom/adsymon-cpu": {
+    "exec": "./frontends/waybar/adsymon-waybar.sh cpu",
+    "return-type": "json",
+    "interval": 3
+  },
+  "custom/adsymon-memory": {
+    "exec": "./frontends/waybar/adsymon-waybar.sh memory",
+    "return-type": "json",
+    "interval": 3
+  },
+  "custom/adsymon-disk": {
+    "exec": "./frontends/waybar/adsymon-waybar.sh disk",
+    "return-type": "json",
+    "interval": 10
+  },
+  "custom/adsymon-igpu": {
+    "exec": "./frontends/waybar/adsymon-waybar.sh igpu",
+    "return-type": "json",
+    "interval": 3
+  },
+  "custom/adsymon-dgpu": {
+    "exec": "./frontends/waybar/adsymon-waybar.sh dgpu",
+    "return-type": "json",
+    "interval": 3
+  }
+}

@@ -1,0 +1,29 @@
+window#waybar {
+  font-family: monospace;
+  font-size: 12px;
+  background: rgba(20, 20, 24, 0.9);
+  color: #e6e6eb;
+}
+
+#custom-adsymon-cpu,
+#custom-adsymon-memory,
+#custom-adsymon-disk,
+#custom-adsymon-igpu,
+#custom-adsymon-dgpu {
+  padding: 0 10px;
+  margin: 3px 2px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.warning {
+  color: #facc15;
+}
+
+.critical {
+  color: #f87171;
+}
+
+.offline {
+  color: #71717a;
+}
