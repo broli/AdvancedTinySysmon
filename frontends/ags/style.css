@@ -1,0 +1,31 @@
+window.adsymon-bar {
+  background: rgba(20, 20, 24, 0.92);
+  color: #e6e6eb;
+  font-family: monospace;
+  font-size: 12px;
+  min-height: 30px;
+}
+
+.bar-title {
+  margin-left: 12px;
+  color: #a1a1aa;
+}
+
+.adsymon-pill {
+  padding: 3px 12px;
+  margin: 3px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.adsymon-pill.warning {
+  color: #facc15;
+}
+
+.adsymon-pill.critical {
+  color: #f87171;
+}
+
+.adsymon-pill.offline {
+  color: #71717a;
+}

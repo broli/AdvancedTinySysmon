@@ -1,0 +1,26 @@
+/* Styles for both GTK4 gaypanel (~/.config/gaypanel/style.css)
+ * and legacy gaybar Waybar-fork builds */
+
+.widget.adsymon-pill,
+#custom-adsymon {
+  min-height: 24px;
+  padding: 2px 12px;
+  margin: 3px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6e6eb;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+#custom-adsymon.warning {
+  color: #facc15;
+}
+
+#custom-adsymon.critical {
+  color: #f87171;
+}
+
+#custom-adsymon.offline {
+  color: #71717a;
+}

@@ -1,0 +1,36 @@
+{
+  "position": "top",
+  "height": 30,
+  "start": [],
+  "center": [],
+  "end": [
+    {
+      "type": "script",
+      "name": "adsymon-cpu",
+      "mode": "poll",
+      "interval": 2000,
+      "cmd": "./frontends/ironbar/adsymon-ironbar.sh cpu"
+    },
+    {
+      "type": "script",
+      "name": "adsymon-memory",
+      "mode": "poll",
+      "interval": 2000,
+      "cmd": "./frontends/ironbar/adsymon-ironbar.sh memory"
+    },
+    {
+      "type": "script",
+      "name": "adsymon-disk",
+      "mode": "poll",
+      "interval": 5000,
+      "cmd": "./frontends/ironbar/adsymon-ironbar.sh disk"
+    },
+    {
+      "type": "script",
+      "name": "adsymon-gpu",
+      "mode": "poll",
+      "interval": 2000,
+      "cmd": "./frontends/ironbar/adsymon-ironbar.sh gpu"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "modules-right": ["custom/adsymon"],
+  "custom/adsymon": {
+    "exec": "./frontends/gaybar/adsymon-gaybar.sh --json",
+    "on-click": "./frontends/gaybar/adsymon-gaybar.sh --notify",
+    "return-type": "json",
+    "interval": 2
+  }
+}

@@ -1,0 +1,39 @@
+* {
+  all: unset;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+window {
+  background-color: rgba(20, 20, 24, 0.92);
+  color: #e6e6eb;
+}
+
+.brand {
+  padding-left: 12px;
+  color: #a1a1aa;
+}
+
+.pills {
+  padding-right: 8px;
+}
+
+.pill {
+  padding: 3px 10px;
+  margin: 3px 0px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #e6e6eb;
+}
+
+.pill.warning {
+  color: #facc15;
+}
+
+.pill.critical {
+  color: #f87171;
+}
+
+.pill.offline {
+  color: #71717a;
+}
